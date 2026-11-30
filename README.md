@@ -13,6 +13,7 @@ The site is plain HTML, CSS and JavaScript with no build step and no third-party
   The room and the cat sprite sheets come from the game's own art; the cats are drawn on a canvas frame by frame.
 - `assets/img/studio/` — the studio mark (wide logo, light and dark), favicons, the web manifest and the link preview, copied from the studio brand kit (`brand/` in the game repository, built by `tools/brand/make_brand_kit.py`). The logo SVGs have their text as outlines.
 - `assets/site.css`, `assets/fonts/` — styles and font of the privacy page.
+- `assets/img/stores/` — the badges of the App Store and Google Play on the RandomizeIt card, as Apple and Google give them (Apple's black badge from App Store Marketing Tools, Google's PNG from its page of badges): never redraw, recolor or crop them. Google's file has a transparent margin, so it is shown 60px high for a 40px badge, as high as Apple's. Their credit line is at the bottom of the page.
 
 GitHub Pages lets a browser keep every file for ten minutes, so a visitor who comes back right after an update could get the new page with the old style sheet or script. That is why `index.html` asks for `home.css` and `home.js` with `?v=` and the first eight digits of the file's SHA-1 (`sha1sum assets/home/home.css | cut -c1-8`). When either file changes, put its new value into `index.html` in the same commit.
 
