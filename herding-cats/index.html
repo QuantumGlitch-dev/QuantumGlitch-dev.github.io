@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>
+/* Every picture the game shares carries this address, quantumglitch.eu/herding-cats (D-693).
+   A phone goes straight to its store, a Windows or Linux computer to Steam. A store's address goes in
+   here the day the game opens there; "" keeps the visitor on this page. Stay on the page: add #stay
+   or ?stay, or come from this site. Link previews and search engines always get the page. */
+(function () {
+  var STORE = { ios: "https://apps.apple.com/app/id6838739323", android: "", pc: "" };
+  try {
+    if (/(^|[?#&])stay\b/.test(location.search + location.hash)) return;
+    if (/^https?:\/\/([a-z0-9-]+\.)*quantumglitch\.eu\//i.test(document.referrer)) return;
+    var ua = navigator.userAgent || "";
+    if (/bot|crawl|spider|slurp|preview|facebookexternalhit|whatsapp|telegram|discord|slack|skype|pinterest|embedly|lighthouse|headless/i.test(ua)) return;
+    var ios = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+    var android = !ios && /Android/i.test(ua);
+    var pc = !ios && !android && /Windows NT|Linux|X11/.test(ua) && !/CrOS/.test(ua);
+    var to = ios ? STORE.ios : android ? STORE.android : pc ? STORE.pc : "";
+    if (to) location.replace(to);
+  } catch (e) {}
+})();
+(function(){var d=document.documentElement;try{var t=localStorage.getItem('qg-theme');if(t==='light'||t==='dark')d.dataset.theme=t}catch(e){}})();
+</script>
+<title>Herding Cats: Cozy Idle Game · QuantumGlitch Studio</title>
+<meta name="description" content="Pet cats, wave a laser pointer and herd millions of them, from a tiny apartment to the whole universe. A cozy idle game, out now on iPhone and iPad.">
+<link rel="canonical" href="https://quantumglitch.eu/herding-cats/">
+<meta name="theme-color" content="#16163A" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#F3F1EA" media="(prefers-color-scheme: light)">
+<meta name="apple-itunes-app" content="app-id=6838739323">
+<link rel="icon" type="image/png" href="../assets/img/favicon-64.png">
+<link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="QuantumGlitch Studio">
+<meta property="og:title" content="Herding Cats: Cozy Idle Game">
+<meta property="og:description" content="Herding cats is impossible. You'll do it anyway. Pet cats, wave a laser pointer and herd millions of them.">
+<meta property="og:url" content="https://quantumglitch.eu/herding-cats/">
+<meta property="og:image" content="https://quantumglitch.eu/herding-cats/img/og-1200x630.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Herding Cats: a grumpy grey cat pushes a mug off the table while a crowd of cats chases a laser dot across a cozy apartment.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="../assets/home/fonts/fredoka-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/home/fonts/inter-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"Herding Cats","url":"https://quantumglitch.eu/herding-cats/","image":"https://quantumglitch.eu/herding-cats/img/og-1200x630.jpg","description":"A cozy idle game: pet cats, wave a laser pointer and herd millions of them, from a tiny apartment to the whole universe.","genre":["Idle","Casual"],"gamePlatform":["iPhone","iPad"],"operatingSystem":"iOS","applicationCategory":"GameApplication","author":{"@type":"Organization","name":"QuantumGlitch Studio","url":"https://quantumglitch.eu/"},"publisher":{"@type":"Organization","name":"QuantumGlitch Studio","url":"https://quantumglitch.eu/"},"sameAs":["https://apps.apple.com/app/id6838739323"]}</script>
+<style>
+/* The studio frame (navy or paper, as on the home page) around the game's own world: cream, ink lines,
+   Fredoka. Colours from the game's style bible, the same values as the Herding Cats card on the home page. */
+@font-face{font-family:"Inter";font-style:normal;font-weight:400 800;font-display:swap;src:url(../assets/home/fonts/inter-latin-var.woff2) format("woff2")}
+@font-face{font-family:"Fredoka";font-style:normal;font-weight:500 700;font-display:swap;src:url(../assets/home/fonts/fredoka-latin-var.woff2) format("woff2")}
+:root{
+  --ground:#16163A;--ink:#FBF3E0;--ink-2:#C9C9D8;--hair:rgba(251,243,224,.2);--cy:#2CD3EA;--btn:#FBF3E0;--btn-ink:#16163A;
+  --hc-line:#250F09;--hc-cream:#F9F1DA;--hc-warm:#FBF7EB;--hc-soft:#5B3A30;--hc-yellow:#FBE381;--hc-laser:#FA534E;--hc-glow:#FD9E9A;--hc-shade:rgba(60,28,12,.2);
+  --f-studio:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --f-game:"Fredoka","Baloo 2","Nunito",ui-rounded,"Arial Rounded MT Bold",system-ui,sans-serif;
+  color-scheme:dark}
+@media (prefers-color-scheme: light){:root:not([data-theme="dark"]){--ground:#F3F1EA;--ink:#16163A;--ink-2:#686880;--hair:rgba(22,22,58,.18);--btn:#16163A;--btn-ink:#FBF3E0;color-scheme:light}}
+:root[data-theme="light"]{--ground:#F3F1EA;--ink:#16163A;--ink-2:#686880;--hair:rgba(22,22,58,.18);--btn:#16163A;--btn-ink:#FBF3E0;color-scheme:light}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--ground);color:var(--ink);font:400 1.0625rem/1.6 var(--f-studio);-webkit-font-smoothing:antialiased;overflow-x:clip}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+a:focus-visible{outline:2px solid var(--cy);outline-offset:3px;border-radius:6px}
+.skip{position:absolute;left:12px;top:-60px;z-index:9;background:var(--btn);color:var(--btn-ink);padding:.6rem 1rem;border-radius:999px;font-weight:600}
+.skip:focus{top:calc(env(safe-area-inset-top,0px) + 10px)}
+.wrap{width:min(100% - 32px,1060px);margin-inline:auto}
+.top{padding:calc(env(safe-area-inset-top,0px) + 12px) 0 12px}
+.studio{display:inline-flex;align-items:center;gap:.6rem;min-height:44px;font-weight:600;text-decoration:none}
+.studio svg{width:28px;height:28px;fill:currentColor}
+main{display:grid;gap:clamp(1.5rem,4vw,2.5rem);padding-bottom:3rem}
+
+.hc{overflow:hidden;background:var(--hc-cream);color:var(--hc-line);border:3px solid var(--hc-line);border-radius:26px;font-family:var(--f-game)}
+/* the laser demo, as on the home page's card (home.css): the room, the cats on a canvas, you are the laser */
+.hc-scene{--posx:50%;position:relative;aspect-ratio:2.55/1;min-height:300px;overflow:hidden;cursor:none;touch-action:pan-y;border-bottom:3px solid var(--hc-line);background:var(--hc-warm)}
+.hc-room{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;object-position:var(--posx) 50%}
+.hc-canvas{position:absolute;inset:0;width:100%;height:100%}
+.hc-logo{position:absolute;left:clamp(.7rem,2vw,1.5rem);top:clamp(.5rem,1.4vw,1rem);width:clamp(118px,19vw,228px);margin:0;transform:rotate(-3deg);pointer-events:none}
+.hc-logo img{width:100%}
+.chip{position:absolute;bottom:clamp(.6rem,1.6vw,1rem);padding:.38rem .85rem;border:2.5px solid var(--hc-line);border-radius:999px;font-size:.95rem;font-weight:600;line-height:1.25;pointer-events:none;box-shadow:0 3px 0 var(--hc-line)}
+.chip-hint{left:clamp(.6rem,1.6vw,1rem);background:var(--hc-cream)}
+.chip-count{right:clamp(.6rem,1.6vw,1rem);background:var(--hc-yellow);font-variant-numeric:tabular-nums}
+.pop{position:absolute;z-index:2;font-size:1.3rem;font-weight:700;color:var(--hc-yellow);-webkit-text-stroke:5px var(--hc-line);paint-order:stroke fill;pointer-events:none;animation:pop 1s ease-out forwards}
+@keyframes pop{0%{transform:translate(-50%,-10px) scale(.6);opacity:0}16%{transform:translate(-50%,-24px) scale(1.15);opacity:1}100%{transform:translate(-50%,-70px) scale(1);opacity:0}}
+.info{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);align-items:center;gap:1.4rem 2.5rem;padding:clamp(1.25rem,3vw,2.25rem)}
+.tag{margin:0 0 .6rem;font-size:clamp(1.55rem,3.1vw,2.3rem);font-weight:600;line-height:1.12;text-wrap:balance}
+.t{margin:0;font-family:var(--f-studio);color:var(--hc-soft);max-width:54ch}
+.get{display:flex;flex-direction:column;align-items:flex-start;gap:.8rem}
+.store{display:block;border-radius:10px}
+.store img{width:150px}
+.plats{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem;margin:0;padding:0;list-style:none;font-size:.95rem;font-weight:600}
+.plats li{padding:.26rem .75rem;border:2px solid var(--hc-line);border-radius:999px;background:var(--hc-warm)}
+.plats li:first-child{padding-inline:0 .2rem;border:0;background:none;color:var(--hc-soft)}
+.plats li.you{background:var(--hc-yellow)}
+.note{margin:0;padding:.55rem .9rem;border:2.5px solid var(--hc-line);border-radius:14px;background:var(--hc-yellow);font-size:1rem;font-weight:500;line-height:1.35;box-shadow:0 3px 0 var(--hc-line)}
+.note[hidden]{display:none}
+.free{margin:0;font-family:var(--f-studio);font-size:.9rem;line-height:1.45;color:var(--hc-soft)}
+
+.feats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem;margin:0;padding:0;list-style:none}
+.feat{padding:1rem 1.1rem 1.2rem;background:var(--hc-cream);color:var(--hc-line);border:3px solid var(--hc-line);border-radius:22px;box-shadow:0 4px 0 var(--hc-line);font-family:var(--f-game)}
+.feat img{width:auto;height:84px;margin-bottom:.5rem}
+.feat h2{margin:0 0 .35rem;font-size:1.25rem;font-weight:600;line-height:1.15}
+.feat p{margin:0;font-family:var(--f-studio);font-size:.95rem;line-height:1.5;color:var(--hc-soft)}
+
+.follow h2{margin:0 0 .3rem;font-family:var(--f-game);font-size:clamp(1.4rem,2.6vw,1.9rem);font-weight:600;line-height:1.2}
+.follow p{margin:0 0 1rem;color:var(--ink-2);max-width:60ch}
+.soc{display:flex;flex-wrap:wrap;gap:.6rem;margin:0;padding:0;list-style:none}
+.soc a{display:inline-flex;align-items:center;min-height:44px;padding:.45rem 1.05rem;border:1.5px solid var(--hair);border-radius:999px;font-weight:600;text-decoration:none}
+.soc a:hover{border-color:var(--ink)}
+
+.foot{padding:1.4rem 0 calc(env(safe-area-inset-bottom,0px) + 1.6rem);border-top:1px solid var(--hair)}
+.foot-row{display:flex;flex-wrap:wrap;gap:.3rem 1.4rem;margin:0 0 .6rem;font-size:.92rem}
+.foot-row a{display:inline-flex;align-items:center;min-height:32px;color:var(--ink-2)}
+.foot-row span{display:inline-flex;align-items:center;min-height:32px}
+.foot-legal{margin:0;font-size:.78rem;color:var(--ink-2);max-width:80ch}
+
+@media (max-width:980px){.feats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:860px){.hc-scene{--posx:55%;aspect-ratio:1.55/1;min-height:0}.info{grid-template-columns:1fr}.chip{font-size:.85rem}}
+@media (max-width:560px){.hc-scene{--posx:57%;aspect-ratio:1/1.04}.chip-count{bottom:auto;top:.6rem}}
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+@media (max-width:520px){.feats{grid-template-columns:1fr}.feat{display:grid;grid-template-columns:auto 1fr;gap:0 .9rem;align-items:start}.feat img{grid-row:span 2;width:84px;height:64px;margin:.2rem 0 0;object-fit:contain;object-position:50% 100%}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="studio" href="/"><svg viewBox="121.938 115.906 753.125 753.125" aria-hidden="true"><defs><clipPath id="sm-cut"><path d="M-500 -500H1500V470H-500Z M-500 500H1500V1500H-500Z"/></clipPath></defs><g clip-path="url(#sm-cut)"><path d="M200 500a300 300 0 1 0 600 0a300 300 0 1 0 -600 0ZM312.8 500a187.2 187.2 0 1 0 374.4 0a187.2 187.2 0 1 0 -374.4 0Z" fill-rule="evenodd"/><path d="M510.5 595.9L719.3 799L793.1 723L584.3 519.9Z"/></g><rect x="312.8" y="470" width="374.4" height="30"/><rect x="770" y="440" width="84" height="30"/><rect x="143" y="500" width="87" height="30"/></svg><span>QuantumGlitch Studio</span></a>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+  <article class="hc">
+    <div class="hc-scene" id="hcScene">
+      <img class="hc-room" src="../assets/home/img/hc-room.webp" width="2560" height="827" fetchpriority="high" alt="A cozy cartoon apartment seen from above: a kitchen corner, a bed, a rug, a cat tree and cats asleep everywhere.">
+      <canvas class="hc-canvas" id="hcCanvas" aria-hidden="true"></canvas>
+      <h1 class="hc-logo"><img src="../assets/home/img/hc-logo.webp" width="640" height="357" alt="Herding Cats"></h1>
+      <span class="chip chip-hint" id="hcHint">Move the laser. They can't help it.</span>
+      <span class="chip chip-count" aria-hidden="true">Pounces <b id="hcCount">0</b></span>
+    </div>
+    <div class="info">
+      <div>
+        <p class="tag">Herding cats is impossible. You'll do it anyway.</p>
+        <p class="t">It starts with three lazy cats, a tiny apartment and a cheap laser pointer. It ends with a laser from orbit guiding a river of millions of cats across the planet, and far beyond it.</p>
+      </div>
+      <div class="get">
+        <a class="store" href="https://apps.apple.com/app/id6838739323"><img src="../assets/img/stores/app-store.svg" width="120" height="40" alt="Download Herding Cats on the App Store"></a>
+        <ul class="plats" aria-label="Coming soon"><li>Coming to</li><li id="on-android">Google Play</li><li id="on-pc">Steam</li></ul>
+        <p class="note" id="note" role="status" hidden></p>
+        <p class="free">Free to try: the apartment, the house and the yard are free to play. One purchase unlocks the rest of the game.</p>
+      </div>
+    </div>
+  </article>
+
+  <ul class="feats" aria-label="What you do in Herding Cats">
+    <li class="feat"><img src="img/cat-bean.webp" width="200" height="134" alt="" loading="lazy" decoding="async"><h2>Pet. Point. Purr.</h2><p>Rub a cat to earn Purrs and find the sweet spot. Drag the laser dot and watch them wiggle, pounce, overshoot and get distracted by absolutely everything.</p></li>
+    <li class="feat"><img src="img/cat-pickle.webp" width="200" height="180" alt="" loading="lazy" decoding="async"><h2>Cats being cats</h2><p>They nap in sunbeams, get the zoomies at 3 a.m. and push your mug off the table while looking you in the eye. Fifteen named cats and a story told in wordless comic pages.</p></li>
+    <li class="feat"><img src="img/cat-kitten.webp" width="200" height="108" alt="" loading="lazy" decoding="async"><h2>From one apartment to the universe</h2><p>The house and the yard, the city, the planet and then space. Your herd grows from 3 cats to millions and flows through the streets like a liquid. Because cats are liquid.</p></li>
+    <li class="feat"><img src="img/cat-mochi.webp" width="200" height="144" alt="" loading="lazy" decoding="async"><h2>Cozy and offline</h2><p>Your cats keep purring while you're away. No account, no internet needed, and a real ending. It involves a box.</p></li>
+  </ul>
+
+  <section class="follow" aria-labelledby="follow">
+    <h2 id="follow">Follow the cats</h2>
+    <p>Videos of the herd, and the news first when Herding Cats comes to Google Play and Steam.</p>
+    <ul class="soc">
+      <li><a href="https://www.youtube.com/@QuantumGlitchStudio" rel="noopener">YouTube</a></li>
+      <li><a href="https://www.tiktok.com/@quantumglitch_studio" rel="noopener">TikTok</a></li>
+      <li><a href="https://www.instagram.com/quantumglitchstudio/" rel="noopener">Instagram</a></li>
+      <li><a href="https://x.com/QuantumGlitchSt" rel="noopener">X</a></li>
+      <li><a href="https://bsky.app/profile/quantumglitch.eu" rel="noopener">Bluesky</a></li>
+      <li><a href="https://discord.gg/QPVEnNxFpX" rel="noopener">Discord</a></li>
+    </ul>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p class="foot-row"><span>© 2026 QuantumGlitch Studio</span><a href="/">The studio</a><a href="privacy/">Privacy policy</a></p>
+    <p class="foot-legal">Apple, the Apple logo, iPhone and iPad are trademarks of Apple Inc., registered in the U.S. and other countries and regions. App Store is a service mark of Apple Inc. Google Play and Android are trademarks of Google LLC. Steam is a trademark of Valve Corporation.</p>
+  </div>
+</footer>
+
+<script>
+/* a visitor whose store is not open yet is told so next to the badges */
+(function () {
+  var ua = navigator.userAgent || "";
+  var ios = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  var android = !ios && /Android/i.test(ua);
+  var pc = !ios && !android && /Windows NT|Linux|X11/.test(ua) && !/CrOS/.test(ua);
+  var say = android ? ["on-android", "On Android? Herding Cats is coming to Google Play. Follow the cats below to hear the day it's out."]
+          : pc ? ["on-pc", "On a computer? Herding Cats is coming to Steam. Until then the cats live on iPhone and iPad."] : null;
+  var pill = say && document.getElementById(say[0]), note = document.getElementById("note");
+  if (!pill) return;
+  pill.classList.add("you");
+  note.textContent = say[1];
+  note.hidden = false;
+})();
+</script>
+<script src="laser.js?v=414cf1ec" defer></script>
+</body>
+</html>
