@@ -52,7 +52,7 @@
 @font-face{font-family:"Fredoka";font-style:normal;font-weight:500 700;font-display:swap;src:url(../assets/home/fonts/fredoka-latin-var.woff2) format("woff2")}
 :root{
   --ground:#16163A;--ink:#FBF3E0;--ink-2:#C9C9D8;--hair:rgba(251,243,224,.2);--cy:#2CD3EA;--btn:#FBF3E0;--btn-ink:#16163A;
-  --hc-line:#250F09;--hc-cream:#F9F1DA;--hc-warm:#FBF7EB;--hc-soft:#5B3A30;--hc-yellow:#FBE381;
+  --hc-line:#250F09;--hc-cream:#F9F1DA;--hc-warm:#FBF7EB;--hc-soft:#5B3A30;--hc-yellow:#FBE381;--hc-laser:#FA534E;--hc-glow:#FD9E9A;--hc-shade:rgba(60,28,12,.2);
   --f-studio:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
   --f-game:"Fredoka","Baloo 2","Nunito",ui-rounded,"Arial Rounded MT Bold",system-ui,sans-serif;
   color-scheme:dark}
@@ -73,10 +73,17 @@ a:focus-visible{outline:2px solid var(--cy);outline-offset:3px;border-radius:6px
 main{display:grid;gap:clamp(1.5rem,4vw,2.5rem);padding-bottom:3rem}
 
 .hc{overflow:hidden;background:var(--hc-cream);color:var(--hc-line);border:3px solid var(--hc-line);border-radius:26px;font-family:var(--f-game)}
-.hero{position:relative;aspect-ratio:1376/768;background:var(--hc-warm);border-bottom:3px solid var(--hc-line)}
-.hero .art{width:100%;height:100%;object-fit:cover}
-.hero h1{position:absolute;left:50%;top:2.6%;width:38%;margin:0;transform:translateX(-50%);filter:drop-shadow(0 0 .35rem rgba(251,247,235,.9))}
-.hero h1 img{width:100%}
+/* the laser demo, as on the home page's card (home.css): the room, the cats on a canvas, you are the laser */
+.hc-scene{--posx:50%;position:relative;aspect-ratio:2.55/1;min-height:300px;overflow:hidden;cursor:none;touch-action:pan-y;border-bottom:3px solid var(--hc-line);background:var(--hc-warm)}
+.hc-room{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;object-position:var(--posx) 50%}
+.hc-canvas{position:absolute;inset:0;width:100%;height:100%}
+.hc-logo{position:absolute;left:clamp(.7rem,2vw,1.5rem);top:clamp(.5rem,1.4vw,1rem);width:clamp(118px,19vw,228px);margin:0;transform:rotate(-3deg);pointer-events:none}
+.hc-logo img{width:100%}
+.chip{position:absolute;bottom:clamp(.6rem,1.6vw,1rem);padding:.38rem .85rem;border:2.5px solid var(--hc-line);border-radius:999px;font-size:.95rem;font-weight:600;line-height:1.25;pointer-events:none;box-shadow:0 3px 0 var(--hc-line)}
+.chip-hint{left:clamp(.6rem,1.6vw,1rem);background:var(--hc-cream)}
+.chip-count{right:clamp(.6rem,1.6vw,1rem);background:var(--hc-yellow);font-variant-numeric:tabular-nums}
+.pop{position:absolute;z-index:2;font-size:1.3rem;font-weight:700;color:var(--hc-yellow);-webkit-text-stroke:5px var(--hc-line);paint-order:stroke fill;pointer-events:none;animation:pop 1s ease-out forwards}
+@keyframes pop{0%{transform:translate(-50%,-10px) scale(.6);opacity:0}16%{transform:translate(-50%,-24px) scale(1.15);opacity:1}100%{transform:translate(-50%,-70px) scale(1);opacity:0}}
 .info{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);align-items:center;gap:1.4rem 2.5rem;padding:clamp(1.25rem,3vw,2.25rem)}
 .tag{margin:0 0 .6rem;font-size:clamp(1.55rem,3.1vw,2.3rem);font-weight:600;line-height:1.12;text-wrap:balance}
 .t{margin:0;font-family:var(--f-studio);color:var(--hc-soft);max-width:54ch}
@@ -110,7 +117,9 @@ main{display:grid;gap:clamp(1.5rem,4vw,2.5rem);padding-bottom:3rem}
 .foot-legal{margin:0;font-size:.78rem;color:var(--ink-2);max-width:80ch}
 
 @media (max-width:980px){.feats{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:760px){.info{grid-template-columns:1fr}.hero h1{width:46%}}
+@media (max-width:860px){.hc-scene{--posx:55%;aspect-ratio:1.55/1;min-height:0}.info{grid-template-columns:1fr}.chip{font-size:.85rem}}
+@media (max-width:560px){.hc-scene{--posx:57%;aspect-ratio:1/1.04}.chip-count{bottom:auto;top:.6rem}}
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 @media (max-width:520px){.feats{grid-template-columns:1fr}.feat{display:grid;grid-template-columns:auto 1fr;gap:0 .9rem;align-items:start}.feat img{grid-row:span 2;width:84px;height:64px;margin:.2rem 0 0;object-fit:contain;object-position:50% 100%}}
 </style>
 </head>
@@ -125,9 +134,12 @@ main{display:grid;gap:clamp(1.5rem,4vw,2.5rem);padding-bottom:3rem}
 
 <main id="main" class="wrap">
   <article class="hc">
-    <div class="hero">
-      <img class="art" src="img/keyart-1376.webp" srcset="img/keyart-800.webp 800w, img/keyart-1376.webp 1376w" sizes="(min-width: 1092px) 1060px, calc(100vw - 32px)" width="1376" height="768" fetchpriority="high" alt="A cozy apartment full of cats: a grumpy grey tabby pushes a mug off the table, a calico and a kitten chase a red laser dot, a river of cats pours in past the bed and a ginger cat naps in a cardboard box.">
-      <h1><img src="img/logo.webp" width="800" height="446" alt="Herding Cats"></h1>
+    <div class="hc-scene" id="hcScene">
+      <img class="hc-room" src="../assets/home/img/hc-room.webp" width="2560" height="827" fetchpriority="high" alt="A cozy cartoon apartment seen from above: a kitchen corner, a bed, a rug, a cat tree and cats asleep everywhere.">
+      <canvas class="hc-canvas" id="hcCanvas" aria-hidden="true"></canvas>
+      <h1 class="hc-logo"><img src="../assets/home/img/hc-logo.webp" width="640" height="357" alt="Herding Cats"></h1>
+      <span class="chip chip-hint" id="hcHint">Move the laser. They can't help it.</span>
+      <span class="chip chip-count" aria-hidden="true">Pounces <b id="hcCount">0</b></span>
     </div>
     <div class="info">
       <div>
@@ -187,5 +199,6 @@ main{display:grid;gap:clamp(1.5rem,4vw,2.5rem);padding-bottom:3rem}
   note.hidden = false;
 })();
 </script>
+<script src="laser.js?v=414cf1ec" defer></script>
 </body>
 </html>
