@@ -4,13 +4,16 @@
    The code is after "#", so it never leaves the browser: no server, log or link preview sees it. The page shows it with
    «Copy code», and its store buttons copy it before they open the store. Google Play also gets it in the install
    referrer (hc=…), which the game reads once on its first start. The links carry the share's kind for the stores'
-   own campaign counts (App Store ct=card_<kind>, Google Play utm_campaign): there is no analytics here.
+   own campaign counts (App Store ct, Google Play utm_campaign and utm_content): there is no analytics here. Apple
+   shows a campaign only once 5 different accounts have downloaded through it, so the kinds share two campaigns:
+   card (a print, an ask, thanks) and card_box (a box's card, a gift).
    STORE has the same addresses as /herding-cats/index.html: change both together. PT is the App Store
-   provider token (App Store Connect: Analytics, Acquisition, Campaigns); "" gives the plain store link. */
+   provider token (App Store Connect: Analytics, Acquisition, Campaigns; one for the developer account, in every
+   campaign link, not a secret); "" gives the plain store link. */
 (function () {
   var STORE = { ios: "https://apps.apple.com/app/id6838739323", android: "", pc: "" };
   var APPLE_ID = "6838739323";
-  var PT = "";
+  var PT = "129860369";
   var KINDS = ["print", "ask", "thanks", "box", "gift"];
 
   var page = document.getElementById("card");
@@ -113,11 +116,11 @@
   }
 
   // the stores: the share's kind in their own campaign counts, the code in Google Play's install referrer
-  var tag = "card_" + kind;
+  var tag = { print: "card", ask: "card", thanks: "card", box: "card_box", gift: "card_box" }[kind] || "card";
   var apple = PT ? "https://apps.apple.com/app/apple-store/id" + APPLE_ID + "?pt=" + encodeURIComponent(PT) + "&ct=" + tag + "&mt=8" : STORE.ios;
   var play = "";
   if (STORE.android) {
-    var ref = "utm_source=quantumglitch.eu&utm_medium=card&utm_campaign=" + tag + (code ? "&hc=" + code : "");
+    var ref = "utm_source=quantumglitch.eu&utm_medium=card&utm_campaign=" + tag + "&utm_content=" + kind + (code ? "&hc=" + code : "");
     play = STORE.android + (STORE.android.indexOf("?") < 0 ? "?" : "&") + "referrer=" + encodeURIComponent(ref);
   }
   var aIos = document.getElementById("toIos"), aPlay = document.getElementById("toPlay");
