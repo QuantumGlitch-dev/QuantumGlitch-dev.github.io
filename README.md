@@ -6,6 +6,7 @@ Source of the studio site, https://quantumglitch.eu/ (GitHub Pages, served as is
 - `/herding-cats/` — the game's own page. Every picture the game shares prints this address (`quantumglitch.eu/herding-cats`), so the page sends a phone straight to its store
 - `/herding-cats/privacy/` — privacy policy of Herding Cats (the Google Play listing links to it, the path must not change)
 - `/app-ads.txt` — Google AdMob sellers file (must stay in the root)
+- `/herding-cats/c/<card>/`, `/herding-cats/gift/<series>/` — card pages: a card a friend shares from the game, its code and the way into the stores (see «Card pages» below)
 - `404.html`, `robots.txt`, `sitemap.xml`
 
 The site is plain HTML, CSS and JavaScript with no build step and no third-party requests.
@@ -27,3 +28,20 @@ Fonts (latin subsets, variable): Inter, Fredoka, Playfair Display and Cormorant 
 The 3D book wears the cover of each edition. `assets/home/img/book/` holds `front-<lang>.webp`, `back-<lang>.webp` (672 × 1008) and `spine-<lang>.webp` (92 × 1008) for the nine languages, cut from the paperback cover files (the full wrap: back, spine and front) rendered at 200 dpi, without the 0.125 in bleed. Eight editions are 6 × 9 in with the front on the right of the wrap. The Japanese one is 5 × 7.4 in and bound on the right, so its front is on the left of the wrap, its spine is cut to the same width as the others, and the book on the page turns its spine to the right for it. The cover, the line "This cover reads" and the lit edition change language together; a click on the book or on "Turn the book over" shows the back. A picture is fetched only when its language first comes up, and the backs only when the book is turned over.
 
 The book block lists the nine language editions of Grains of Salt. Two of them need letters the latin subsets lack, so `assets/home/fonts/` also has five tiny subsets that hold only those letters: `cormorant-uk`, `cormorant-italic-uk` and `inter-uk` for the Ukrainian title and language name (Зерна солі, Українська), `noto-serif-jp-title` and `noto-sans-jp-label` (Noto Serif JP, Noto Sans JP) for the Japanese ones (塩の粒, 日本語). If those words change, get new subsets from Google Fonts with the `text=` parameter of the CSS API.
+
+## Card pages
+
+A card the player shares from Herding Cats links to its own page (D-781 in the game repository's `docs/decisions.md`):
+`/herding-cats/c/<card>/?c=<kind>#<CODE>`, where kind is `print`, `ask` or `thanks` (a card's code) or `box` (a cat's visit code), and a box given to one friend `/herding-cats/gift/<series>/?c=gift#<CODE>`. The code is after `#`, so it never leaves the browser.
+
+- `herding-cats/c/card.js` (all of them): the words of each kind, the code with «Copy code», and the store buttons. They copy the code before they open the store and carry the share's kind for the stores' own campaign counts (App Store `ct=card_<kind>` with the provider token `PT`, Google Play `utm_campaign` and the code as `hc` in the install referrer, which the game reads once). No analytics, no cookies, no third-party requests. `STORE` there has the same addresses as `herding-cats/index.html`: change both together, the day a store opens.
+- `herding-cats/c/card.css`: the look (the game page's colours and fonts).
+- `herding-cats/c/<card>/index.html` for every series card a friend can print and every box card, `herding-cats/c/index.html` for any other card (`404.html` sends an unknown one there with its `?c=` and `#`), `herding-cats/gift/<series>/` and `herding-cats/gift/` the same for gifts. The pages are `noindex` and not in the sitemap.
+- `herding-cats/c/img/<card>.webp` (600 px wide) and `<card>-og.jpg` (the link preview, 1200 × 630), `herding-cats/gift/img/<series>.*` the same for a box.
+
+The pages and pictures are written by `tools/card-pages/make.py` from the game's card data and the PC export of the cards' fronts:
+
+    python3 tools/card-pages/make.py --cards <game>/game/data/cards.json --fronts <dir of <card>.png and box_<series>.png>
+
+Run it again when a card or series is added, and after any change to `card.css` or `card.js` (the pages ask for them with `?v=` and the first eight digits of their SHA-1). A card without a picture yet gets the logo and the game page's preview.
+
