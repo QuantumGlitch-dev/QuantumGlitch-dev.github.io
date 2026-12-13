@@ -42,10 +42,10 @@
   var WORDS = {
     print: ["A card for you", "A friend sends you a copy of " + it + " from their album in Herding Cats.", "Card code", [
       [B("Already playing?"), " Open the Album, tap ", B("A friend’s code"), " and paste the code. The card goes into your album."],
-      [B("New to Herding Cats?"), " Get it below, free to try. The button copies the code: paste it when the game asks, or later in the Album."]]],
+      [B("New to Herding Cats?"), " It’s free to try. The store button copies the code: paste it when the game asks, or later in the Album."]]],
     ask: ["A friend is looking for this card", "Your friend has an empty pocket for " + it + " in their album. Have it? Send them a copy, and yours stays in your album.", "Card code", [
       [B("Have it?"), " In Herding Cats, open the Album, tap ", B("A friend’s code"), ", paste the code and send the copy."],
-      [B("Not playing yet?"), " Get Herding Cats below: the bakery’s cards come in film and envelopes as you play."]]],
+      [B("Not playing yet?"), " Herding Cats is free to try, and the bakery’s cards come in film and envelopes as you play."]]],
     thanks: ["Thank you!", "Your friend got the copy of " + it + " you sent them, and says thank you.", "Card code", [
       ["Open the Album in Herding Cats, tap ", B("A friend’s code"), " and paste the code to read the thanks. It can bring you an envelope of cards."]]],
     box: ["From the bakery’s box", "Croissant, Bun and Baguette come home in the bakery’s box in Herding Cats, and this card comes with them.", "Visit code", [
@@ -104,14 +104,20 @@
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
     var btn = document.getElementById("copy");
     var timer = 0;
+    var label = btn.textContent;
+    // the button says it copied (the screen reader hears the whole line); only a failed copy shows a line
     btn.addEventListener("click", function () {
+      btn.style.minWidth = btn.offsetWidth + "px";
       copy(code).then(function () {
+        btn.textContent = "Copied";
+        said.className = "copied";
         said.textContent = "Copied. Paste it in Herding Cats.";
       }, function () {
+        said.className = "copied show";
         said.textContent = "Couldn’t copy here: press and hold the code to copy it.";
       });
       clearTimeout(timer);
-      timer = setTimeout(function () { said.textContent = ""; }, 4000);
+      timer = setTimeout(function () { btn.textContent = label; said.className = "copied"; said.textContent = ""; }, 4000);
     });
   }
 

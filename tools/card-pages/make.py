@@ -9,7 +9,7 @@ fronts:
   herding-cats/c/index.html                 any other card (404.html sends an unknown card here)
   herding-cats/gift/<series>/index.html     a series' box given to one friend
   herding-cats/gift/index.html              any other gift
-  herding-cats/c/img/<card>.webp, <card>-og.jpg            the card (600 px wide) and its link preview (1200x630)
+  herding-cats/c/img/<card>.webp, <card>-og.jpg            the card (its own size, at most 600 px wide) and its preview (1200x630)
   herding-cats/gift/img/<series>.webp, <series>-og.jpg     the box, the same way
 
   python3 tools/card-pages/make.py --cards <game>/game/data/cards.json --fronts <dir>
@@ -122,7 +122,7 @@ PAGE = """<!doctype html>
 HOW = {
     "print": ['<li><b>Already playing?</b> Open the Album, tap <b>A friend’s code</b> and paste the code. '
               'The card goes into your album.</li>',
-              '<li><b>New to Herding Cats?</b> Get it below, free to try. The button copies the code: paste it when '
+              '<li><b>New to Herding Cats?</b> It’s free to try. The store button copies the code: paste it when '
               'the game asks, or later in the Album.</li>'],
     "box": ['<li>The box waits in the Album’s Shop.</li>'],
     "gift": ['<li>Open Herding Cats on the phone you play on, go to the Album, tap <b>A friend’s code</b> and paste '
@@ -190,19 +190,25 @@ def page(rel, *, title, og_title, desc, og_image, og_alt, name, series_name, kin
 
 # ------------------------------------------------------------------ pictures
 
+MAX_W = 600
+
+
 def front_size(src):
+    """The page's size of a front: its own, or 600 px wide when the export is wider (never enlarged)."""
     from PIL import Image
     with Image.open(src) as im:
         w, h = im.size
-    return 600, round(h * 600 / w)
+    return (w, h) if w <= MAX_W else (MAX_W, round(h * MAX_W / w))
 
 
 def make_front(src, dst):
-    """The card at 600 px wide, WebP with its transparent edges (the painted cards' cats pop out of the frame)."""
+    """The card as WebP at its own size (at most 600 px wide), with its transparent edges (the painted cards' cats
+    pop out of the frame)."""
     from PIL import Image
     im = Image.open(src).convert("RGBA")
     w, h = front_size(src)
-    im = im.resize((w, h), Image.LANCZOS)
+    if (w, h) != im.size:
+        im = im.resize((w, h), Image.LANCZOS)
     os.makedirs(os.path.dirname(dst), exist_ok=True)
     im.save(dst, "WEBP", quality=88, method=6)
     return w, h
@@ -237,7 +243,12 @@ def make_og(src, dst, title, line):
     ty = 70 + logo.height + 40
     d.text((tx, ty), title, font=font, fill=INK)
     small = ImageFont.truetype(FONT, 32)
-    words, room = line.split(), W - tx - 50
+    words, room = [], W - tx - 50
+    for w in line.split():   # a quoted name stays on one line
+        if words and words[-1].count("“") > words[-1].count("”"):
+            words[-1] += " " + w
+        else:
+            words.append(w)
     rows = [line]
     if d.textlength(line, font=small) > room:
         # two lines as even as they go (never one short word alone on the second)

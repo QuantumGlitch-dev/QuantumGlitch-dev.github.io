@@ -37,7 +37,7 @@ A card the player shares from Herding Cats links to its own page (D-781 in the g
 - `herding-cats/c/card.js` (all of them): the words of each kind, the code with «Copy code», and the store buttons. They copy the code before they open the store and carry the share's kind for the stores' own campaign counts: App Store `ct` with the provider token `PT`, Google Play `utm_campaign` and `utm_content`, and the code as `hc` in the install referrer, which the game reads once. Apple shows a campaign only once 5 different accounts have downloaded through it, so there are two campaigns: `card` (a print, an ask, thanks) and `card_box` (a box's card, a gift). No analytics, no cookies, no third-party requests. `STORE` there has the same addresses as `herding-cats/index.html`: change both together, the day a store opens.
 - `herding-cats/c/card.css`: the look (the game page's colours and fonts).
 - `herding-cats/c/<card>/index.html` for every series card a friend can print and every box card, `herding-cats/c/index.html` for any other card (`404.html` sends an unknown one there with its `?c=` and `#`), `herding-cats/gift/<series>/` and `herding-cats/gift/` the same for gifts. The pages are `noindex` and not in the sitemap.
-- `herding-cats/c/img/<card>.webp` (600 px wide) and `<card>-og.jpg` (the link preview, 1200 × 630), `herding-cats/gift/img/<series>.*` the same for a box.
+- `herding-cats/c/img/<card>.webp` (the export’s own size, at most 600 px wide, never enlarged) and `<card>-og.jpg` (the link preview, 1200 × 630), `herding-cats/gift/img/<series>.*` the same for a box.
 
 The pages and pictures are written by `tools/card-pages/make.py` from the game's card data and the PC export of the cards' fronts:
 
