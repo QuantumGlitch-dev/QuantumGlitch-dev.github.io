@@ -5,6 +5,7 @@ Source of the studio site, https://quantumglitch.eu/ (GitHub Pages, served as is
 - `/` — home page: the studio and what it makes (Herding Cats, RandomizeIt, Grains of Salt, PenStranding)
 - `/herding-cats/` — the game's own page. Every picture the game shares prints this address (`quantumglitch.eu/herding-cats`), so the page sends a phone straight to its store
 - `/herding-cats/privacy/` — privacy policy of Herding Cats (the Google Play listing links to it, the path must not change)
+- `/sofa-cats/privacy/` — privacy policy of Sofa Cats: Snuggle Sort (the game's Settings and both store listings link to it, the path must not change)
 - `/app-ads.txt` — Google AdMob sellers file (must stay in the root)
 - `/herding-cats/c/<card>/`, `/herding-cats/gift/<series>/` — card pages: a card a friend shares from the game, its code and the way into the stores (see «Card pages» below)
 - `404.html`, `robots.txt`, `sitemap.xml`
