@@ -36,3 +36,9 @@ board([(SH + '/phone-print-full.png', 'Карточка от друга', 'сс�
       560, OUT + '/1-phone-pages.png', 'Страницы карточек на телефоне (iPhone), с кодом из ссылки')
 board([(SH + '/desk-print.png', 'На компьютере', 'та же страница: «открой её на телефоне, чтобы получить игру с кодом»')],
       1600, OUT + '/2-computer-page.png', 'Страница карточки на компьютере')
+# the link previews (og:image, 1200x630) as a chat shows them under the link
+SITE = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..'))
+board([(SITE + '/herding-cats/c/img/bread_loaf-og.jpg', 'Карточка от друга', 'превью ссылки в чате'),
+       (SITE + '/herding-cats/c/img/bread_croissant-og.jpg', 'Карточка из коробки', 'золотой Круассан'),
+       (SITE + '/herding-cats/gift/img/bread-og.jpg', 'Подарок: коробка', 'коробка веером')],
+      600, OUT + '/3-link-previews.png', 'Превью ссылок в мессенджере (картинка 1200×630, без кода)')
