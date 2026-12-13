@@ -42,6 +42,9 @@ STUDIO_MARK = ('<svg viewBox="121.938 115.906 753.125 753.125" aria-hidden="true
                '</g><rect x="312.8" y="470" width="374.4" height="30"/><rect x="770" y="440" width="84" height="30"/>'
                '<rect x="143" y="500" width="87" height="30"/></svg>')
 
+# No Smart App Banner (apple-itunes-app) here, unlike /herding-cats/: its "View" goes to the App Store without
+# the campaign tag and without copying the code first, so a friend who taps it loses the code and the install is
+# not counted for the card. The page's own store buttons do both.
 PAGE = """<!doctype html>
 <html lang="en">
 <head>
@@ -54,7 +57,6 @@ PAGE = """<!doctype html>
 <link rel="canonical" href="{url}">
 <meta name="theme-color" content="#16163A" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#F3F1EA" media="(prefers-color-scheme: light)">
-<meta name="apple-itunes-app" content="app-id={apple_id}">
 <link rel="icon" type="image/png" href="/assets/img/favicon-64.png">
 <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
 <meta property="og:type" content="website">
