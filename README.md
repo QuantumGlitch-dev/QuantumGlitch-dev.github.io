@@ -22,6 +22,8 @@ The site is plain HTML, CSS and JavaScript with no build step and no third-party
 - `404.html` sends any hand-typed spelling of the game's address (`/Herding-Cats`, `/herdingcats`, …) to `/herding-cats/`.
 - `assets/img/stores/` — the badges of the App Store and Google Play on the RandomizeIt card, as Apple and Google give them (Apple's black badge from App Store Marketing Tools, Google's PNG from its page of badges): never redraw, recolor or crop them. Google's file has a transparent margin, so it is shown 60px high for a 40px badge, as high as Apple's. Their credit line is at the bottom of the page.
 
+If a "pages build and deployment" run stays queued and never starts (seen 13–14 Dec 2026: the Sofa Cats privacy page stayed 404 for 15 hours), Cancel and Re-run do not help: GitHub refuses to cancel a re-run that has not queued. The next commit to `main` starts a fresh run.
+
 GitHub Pages lets a browser keep every file for ten minutes, so a visitor who comes back right after an update could get the new page with the old style sheet or script. That is why `index.html` asks for `home.css` and `home.js` with `?v=` and the first eight digits of the file's SHA-1 (`sha1sum assets/home/home.css | cut -c1-8`). When either file changes, put its new value into `index.html` in the same commit.
 
 Fonts (latin subsets, variable): Inter, Fredoka, Playfair Display and Cormorant Garamond, all under the SIL Open Font License 1.1 (`assets/home/fonts/OFL-*.txt`, `assets/fonts/OFL.txt`).
