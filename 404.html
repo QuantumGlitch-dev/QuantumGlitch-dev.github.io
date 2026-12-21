@@ -11,8 +11,8 @@
 <script>
 /* a card's page this site does not have yet (D-781: a later series, a typo) goes to the general one with the share's
    kind and code (?c=…#CODE); the game's pictures print quantumglitch.eu/herding-cats (D-693): any spelling typed by
-   hand finds the game page */
-(function(){var l=location,m=l.pathname.match(/^\/herding-cats\/(c|gift)\/[^\/]+\/?$/);if(m){l.replace("/herding-cats/"+m[1]+"/"+l.search+l.hash);return}var p=l.pathname.toLowerCase().replace(/[^a-z]/g,""),to=/privacy/.test(p)?"/herding-cats/privacy/":"/herding-cats/";if(/^herd(ing)?cats?/.test(p)&&l.pathname!==to)l.replace(to)})();
+   hand finds the game page, and the same for Sofa Cats (/sofacats, /Sofa-Cats, …) */
+(function(){var l=location,m=l.pathname.match(/^\/herding-cats\/(c|gift)\/[^\/]+\/?$/);if(m){l.replace("/herding-cats/"+m[1]+"/"+l.search+l.hash);return}var p=l.pathname.toLowerCase().replace(/[^a-z]/g,""),pv=/privacy/.test(p),to=/^herd(ing)?cats?/.test(p)?(pv?"/herding-cats/privacy/":"/herding-cats/"):/^sofas?cats?/.test(p)?(pv?"/sofa-cats/privacy/":"/sofa-cats/"):"";if(to&&l.pathname!==to)l.replace(to)})();
 </script>
 <style>
 @font-face{font-family:"Inter";font-style:normal;font-weight:400 800;font-display:swap;src:url(/assets/home/fonts/inter-latin-var.woff2) format("woff2")}
