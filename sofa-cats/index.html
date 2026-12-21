@@ -264,14 +264,14 @@ html:not(.js) .row{cursor:default}
 </footer>
 
 <script>
-/* a visitor on Android is told the game is not on Google Play yet, next to the badge */
+/* a visitor on Android is told the game is not on Google Play yet, next to the badge, and how to play it now as a tester */
 (function () {
   var ua = navigator.userAgent || "";
   var ios = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
   if (ios || !/Android/i.test(ua)) return;
   var pill = document.getElementById("on-android"), note = document.getElementById("note");
   pill.classList.add("you");
-  note.textContent = "On Android? Sofa Cats is coming to Google Play. Follow the cats below to hear the day it's out.";
+  note.innerHTML = 'On Android? Sofa Cats is in testing on Google Play, and you can play it now: <a href="https://groups.google.com/g/sofa-cats-testers">join our testers group</a> with the Google account on your phone.';
   note.hidden = false;
 })();
 </script>
