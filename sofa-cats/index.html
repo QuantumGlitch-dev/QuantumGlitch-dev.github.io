@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>
+(function(){var d=document.documentElement;d.classList.add('js');try{var t=localStorage.getItem('qg-theme');if(t==='light'||t==='dark')d.dataset.theme=t}catch(e){}})();
+</script>
+<title>Sofa Cats: Snuggle Sort · Cozy Cat Puzzle · QuantumGlitch Studio</title>
+<meta name="description" content="Sort sleepy cats onto soft floating sofas and send them home to snuggle. 1,000 calm levels, no timers, 17 cats and a journey across 20 dreamy places. Out now on iPhone and iPad.">
+<link rel="canonical" href="https://quantumglitch.eu/sofa-cats/">
+<meta name="theme-color" content="#16163A" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#F3F1EA" media="(prefers-color-scheme: light)">
+<meta name="apple-itunes-app" content="app-id=6847047640">
+<link rel="icon" type="image/png" href="img/icon-64.png">
+<link rel="apple-touch-icon" href="img/icon-180.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="QuantumGlitch Studio">
+<meta property="og:title" content="Sofa Cats: Snuggle Sort">
+<meta property="og:description" content="A calm cat-sorting puzzle with a comic-book journey. 1,000 levels, no timers. Out now on iPhone and iPad.">
+<meta property="og:url" content="https://quantumglitch.eu/sofa-cats/">
+<meta property="og:image" content="https://quantumglitch.eu/sofa-cats/img/og-1200x630.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Sofa Cats: Snuggle Sort. A black cat in a yellow cap, a ginger cat in a mint scarf and a white cat with a tiny crown sit on a cream sofa floating on a cloud.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="../assets/home/fonts/fredoka-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/home/fonts/inter-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"Sofa Cats: Snuggle Sort","url":"https://quantumglitch.eu/sofa-cats/","image":"https://quantumglitch.eu/sofa-cats/img/og-1200x630.jpg","description":"A calm cat-sorting puzzle: tap a group of matching cats, pick another sofa and watch them hop over. Six of a kind snuggle up and float home. 1,000 levels, no timers, 17 cats and a journey across 20 dreamy places.","genre":["Puzzle","Casual"],"gamePlatform":["iPhone","iPad"],"operatingSystem":"iOS 17 or later","applicationCategory":"GameApplication","datePublished":"2026-12-15","inLanguage":["en","fr","de","es","pt-BR","it","pl","tr","uk","ja","zh-Hans"],"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Organization","name":"QuantumGlitch Studio","url":"https://quantumglitch.eu/"},"publisher":{"@type":"Organization","name":"QuantumGlitch Studio","url":"https://quantumglitch.eu/"},"sameAs":["https://apps.apple.com/app/id6847047640"]}</script>
+<style>
+/* The studio frame (navy or paper, as on the home page) around the game's own world: a sky from the key art,
+   cream cards, Fredoka for the game's words. No outlines: the game's art is soft and round. */
+@font-face{font-family:"Inter";font-style:normal;font-weight:400 800;font-display:swap;src:url(../assets/home/fonts/inter-latin-var.woff2) format("woff2")}
+@font-face{font-family:"Fredoka";font-style:normal;font-weight:500 700;font-display:swap;src:url(../assets/home/fonts/fredoka-latin-var.woff2) format("woff2")}
+:root{
+  --ground:#16163A;--ink:#FBF3E0;--ink-2:#C9C9D8;--hair:rgba(251,243,224,.2);--cy:#2CD3EA;--btn:#FBF3E0;--btn-ink:#16163A;
+  --sc-ink:#4B2A22;--sc-soft:#7B5245;--sc-cream:#FFF8EF;--sc-warm:#FFEDE0;--sc-rose:#E0B4AE;--sc-coral:#D9644C;--sc-sun:#FFE9A8;
+  --sc-sky:linear-gradient(180deg,#64C2EE 0%,#74CDF0 25%,#A1DAE7 50%,#E2D2C3 75%,#FFBF9C 100%);
+  --sc-shadow:0 10px 28px rgba(9,9,30,.28);
+  --f-studio:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --f-game:"Fredoka","Baloo 2","Nunito",ui-rounded,"Arial Rounded MT Bold",system-ui,sans-serif;
+  color-scheme:dark}
+@media (prefers-color-scheme: light){:root:not([data-theme="dark"]){--ground:#F3F1EA;--ink:#16163A;--ink-2:#686880;--hair:rgba(22,22,58,.18);--btn:#16163A;--btn-ink:#FBF3E0;--sc-shadow:0 10px 26px rgba(22,22,58,.16);color-scheme:light}}
+:root[data-theme="light"]{--ground:#F3F1EA;--ink:#16163A;--ink-2:#686880;--hair:rgba(22,22,58,.18);--btn:#16163A;--btn-ink:#FBF3E0;--sc-shadow:0 10px 26px rgba(22,22,58,.16);color-scheme:light}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--ground);color:var(--ink);font:400 1.0625rem/1.6 var(--f-studio);-webkit-font-smoothing:antialiased;overflow-x:clip}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+a:focus-visible,button:focus-visible{outline:2px solid var(--cy);outline-offset:3px;border-radius:6px}
+.skip{position:absolute;left:12px;top:-60px;z-index:9;background:var(--btn);color:var(--btn-ink);padding:.6rem 1rem;border-radius:999px;font-weight:600}
+.skip:focus{top:calc(env(safe-area-inset-top,0px) + 10px)}
+.wrap{width:min(100% - 32px,1060px);margin-inline:auto}
+.top{padding:calc(env(safe-area-inset-top,0px) + 12px) 0 12px}
+.studio{display:inline-flex;align-items:center;gap:.6rem;min-height:44px;font-weight:600;text-decoration:none}
+.studio svg{width:28px;height:28px;fill:currentColor}
+main{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(1.5rem,4vw,2.5rem);padding-bottom:3rem}
+
+/* the card: the sky with level 1 in it, then what the game is and where to get it */
+.sc{overflow:hidden;background:var(--sc-cream);color:var(--sc-ink);border-radius:28px;box-shadow:var(--sc-shadow);font-family:var(--f-game)}
+.sc-scene{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:1rem clamp(1rem,3vw,2.5rem);padding:clamp(1rem,2.6vw,2rem) clamp(1rem,3.4vw,2.75rem) clamp(.4rem,1.2vw,1rem);background:var(--sc-sky);overflow:hidden}
+.cloud{position:absolute;z-index:0;width:clamp(150px,22vw,260px);opacity:.75;pointer-events:none;animation:drift 22s ease-in-out infinite alternate}
+.cloud.c1{left:-3%;top:6%}
+.cloud.c2{left:30%;top:68%;width:clamp(120px,16vw,200px);opacity:.6;animation-duration:28s;animation-direction:alternate-reverse}
+.cloud.c3{right:-5%;top:10%;width:clamp(110px,14vw,180px);opacity:.55;animation-duration:25s}
+@keyframes drift{from{transform:translateX(-14px)}to{transform:translateX(18px)}}
+.sc-intro{position:relative;z-index:1;display:flex;flex-direction:column;align-items:flex-start;gap:1rem;max-width:460px}
+.sc-logo{margin:0;width:min(100%,440px);filter:drop-shadow(0 6px 10px rgba(122,68,52,.18))}
+.sc-logo img{width:100%}
+.try{display:none;margin:0;font-size:1.05rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#fff;text-shadow:0 1px 2px rgba(80,60,90,.35)}
+.js .try{display:block}
+.say{display:none;margin:0;max-width:32ch;padding:.6rem 1rem;border-radius:18px;background:rgba(255,255,255,.88);color:var(--sc-ink);font-size:1.08rem;font-weight:500;line-height:1.35;box-shadow:0 4px 14px rgba(110,80,120,.16)}
+.js .say{display:block}
+.again{display:inline-flex;align-items:center;gap:.5rem;min-height:48px;padding:.55rem 1.4rem;border:0;border-radius:999px;background:var(--sc-coral);color:#fff;font:600 1.08rem var(--f-game);cursor:pointer;box-shadow:0 4px 0 #A9452F;transition:transform .12s,box-shadow .12s}
+.again:hover{transform:translateY(-2px);box-shadow:0 6px 0 #A9452F}
+.again:active{transform:translateY(3px);box-shadow:0 1px 0 #A9452F}
+.again[hidden]{display:none}
+
+/* level 1 of the game, laid out as the game lays a sofa out (sofa_view.gd): a seat is --p wide */
+.board{--p:58px;--c:calc(2.623 * var(--p));--rh:calc(2.352 * var(--p));--pad:calc(.75 * var(--p));position:relative;z-index:1;width:calc(6.84 * var(--p));height:calc(8.368 * var(--p));margin:0 auto;touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+.row{position:absolute;left:0;top:calc(var(--pad) + var(--row) * var(--rh));z-index:calc(var(--row) * 2);width:100%;height:var(--rh);margin:0;padding:0;border:0;background:none;color:inherit;cursor:pointer}
+.row img{position:absolute;left:0;top:calc(.695 * var(--p));width:100%;transform-origin:50% 100%;pointer-events:none}
+.row::before{content:"";position:absolute;left:calc(-.08 * var(--p));right:calc(-.08 * var(--p));top:calc(.85 * var(--p));height:calc(1.3 * var(--p));border-radius:calc(.34 * var(--p));background:rgba(255,255,255,.62);box-shadow:0 0 calc(.25 * var(--p)) rgba(255,255,255,.7);opacity:0;transition:opacity .2s}
+.row.sel::before{opacity:1}
+.row.hint::before{animation:glow 1.3s ease-in-out infinite alternate}
+@keyframes glow{from{opacity:.15}to{opacity:.85}}
+.row:focus-visible{outline:3px solid #16163A;outline-offset:2px;border-radius:calc(.3 * var(--p))}
+html:not(.js) .row{cursor:default}
+.cat{position:absolute;left:calc((.92 + var(--seat)) * var(--p) - var(--c) / 2);top:calc(var(--pad) + var(--row) * var(--rh) + 1.772 * var(--p) - .9844 * var(--c));z-index:calc(var(--row) * 2 + 1);width:var(--c);height:var(--c);pointer-events:none}
+.cat b{display:block;width:100%;height:100%;background:0 0/800% 100% no-repeat;background-position-x:calc(var(--f,0) * 100% / 7);transition:translate .16s ease-out}
+.cat.a b{background-image:url(img/cat-biscuit.webp)}
+.cat.b b{background-image:url(img/cat-pepper.webp)}
+.cat.up b{translate:0 calc(-.36 * var(--p))}
+.cat.fly{z-index:20}
+.cat.fly b{transition:none}
+.cat.gone{visibility:hidden}
+
+.info{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);align-items:center;gap:1.4rem 2.5rem;padding:clamp(1.25rem,3vw,2.25rem)}
+.tag{margin:0 0 .6rem;font-size:clamp(1.55rem,3.1vw,2.3rem);font-weight:600;line-height:1.12;text-wrap:balance}
+.t{margin:0;font-family:var(--f-studio);color:var(--sc-soft);max-width:56ch}
+.get{display:flex;flex-direction:column;align-items:flex-start;gap:.8rem}
+.store{display:block;border-radius:10px}
+.store img{width:150px}
+.plats{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem;margin:0;padding:0;list-style:none;font-size:.95rem;font-weight:600}
+.plats li{padding:.26rem .8rem;border-radius:999px;background:var(--sc-warm)}
+.plats li:first-child{padding-inline:0 .2rem;background:none;color:var(--sc-soft)}
+.plats li.you{background:var(--sc-sun)}
+.note{margin:0;padding:.55rem .9rem;border-radius:14px;background:var(--sc-sun);font-size:1rem;font-weight:500;line-height:1.35}
+.note[hidden]{display:none}
+.note a{font-weight:600}
+.free{margin:0;font-family:var(--f-studio);font-size:.9rem;line-height:1.45;color:var(--sc-soft)}
+
+.feats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem;margin:0;padding:0;list-style:none}
+.feat{padding:1rem 1.1rem 1.2rem;background:var(--sc-cream);color:var(--sc-ink);border-radius:24px;box-shadow:var(--sc-shadow);font-family:var(--f-game)}
+.feat img{width:auto;height:92px;margin-bottom:.55rem}
+.feat h2{margin:0 0 .35rem;font-size:1.25rem;font-weight:600;line-height:1.15}
+.feat p{margin:0;font-family:var(--f-studio);font-size:.95rem;line-height:1.5;color:var(--sc-soft)}
+
+.sec h2{margin:0 0 .3rem;font-family:var(--f-game);font-size:clamp(1.4rem,2.6vw,1.9rem);font-weight:600;line-height:1.2}
+.sec>p{margin:0 0 1rem;color:var(--ink-2);max-width:62ch}
+.shots{display:grid;grid-auto-flow:column;grid-auto-columns:clamp(150px,19vw,200px);gap:.9rem;margin:0;padding:.2rem .2rem 1rem;list-style:none;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:thin}
+.shots li{scroll-snap-align:start}
+.shots img{width:100%;border-radius:18px;box-shadow:var(--sc-shadow)}
+.watch{display:inline-flex;align-items:center;gap:.55rem;min-height:48px;margin-top:.4rem;padding:.55rem 1.3rem;border-radius:999px;background:var(--btn);color:var(--btn-ink);font-weight:600;text-decoration:none}
+.watch svg{width:18px;height:18px;fill:currentColor}
+
+.press{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:1.5rem 2.5rem;padding:clamp(1.25rem,3vw,2.25rem);border:1.5px solid var(--hair);border-radius:24px}
+.press h2{margin-bottom:.5rem}
+.press p{margin:0 0 .9rem;color:var(--ink-2)}
+.facts{display:grid;grid-template-columns:auto minmax(0,1fr);gap:.45rem 1.1rem;margin:0;font-size:.95rem}
+.facts dt{font-weight:600;white-space:nowrap}
+.facts dd{margin:0;color:var(--ink-2)}
+.facts a{color:var(--ink)}
+.kit{display:inline-flex;align-items:center;gap:.55rem;min-height:48px;padding:.55rem 1.3rem;border-radius:999px;background:var(--btn);color:var(--btn-ink);font-weight:600;text-decoration:none}
+.press .kit-in{margin:.6rem 0 0;font-size:.9rem}
+.kit svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+
+.soc{display:flex;flex-wrap:wrap;gap:.6rem;margin:0;padding:0;list-style:none}
+.soc a{display:inline-flex;align-items:center;min-height:44px;padding:.45rem 1.05rem;border:1.5px solid var(--hair);border-radius:999px;font-weight:600;text-decoration:none}
+.soc a:hover{border-color:var(--ink)}
+
+.foot{padding:1.4rem 0 calc(env(safe-area-inset-bottom,0px) + 1.6rem);border-top:1px solid var(--hair)}
+.foot-row{display:flex;flex-wrap:wrap;gap:.3rem 1.4rem;margin:0 0 .6rem;font-size:.92rem}
+.foot-row a{display:inline-flex;align-items:center;min-height:32px;color:var(--ink-2)}
+.foot-row span{display:inline-flex;align-items:center;min-height:32px}
+.foot-legal{margin:0;font-size:.78rem;color:var(--ink-2);max-width:80ch}
+
+@media (max-width:980px){.feats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:860px){
+  .sc-scene{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center}
+  .sc-intro{align-items:center;max-width:none}
+  .sc-logo{width:min(86%,400px)}
+  .board{--p:min(58px,calc((100vw - 64px) / 6.84))}
+  .info,.press{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:520px){.sc-scene{gap:.6rem}.sc-intro{gap:.7rem}.sc-logo{width:min(76%,330px)}.feats{grid-template-columns:1fr}.feat{display:grid;grid-template-columns:auto 1fr;gap:0 .9rem;align-items:start}.feat img{grid-row:span 2;width:84px;height:84px;margin:.1rem 0 0;object-fit:contain;object-position:50% 100%}.say{font-size:1rem}}
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="studio" href="/"><svg viewBox="121.938 115.906 753.125 753.125" aria-hidden="true"><defs><clipPath id="sm-cut"><path d="M-500 -500H1500V470H-500Z M-500 500H1500V1500H-500Z"/></clipPath></defs><g clip-path="url(#sm-cut)"><path d="M200 500a300 300 0 1 0 600 0a300 300 0 1 0 -600 0ZM312.8 500a187.2 187.2 0 1 0 374.4 0a187.2 187.2 0 1 0 -374.4 0Z" fill-rule="evenodd"/><path d="M510.5 595.9L719.3 799L793.1 723L584.3 519.9Z"/></g><rect x="312.8" y="470" width="374.4" height="30"/><rect x="770" y="440" width="84" height="30"/><rect x="143" y="500" width="87" height="30"/></svg><span>QuantumGlitch Studio</span></a>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+  <article class="sc">
+    <div class="sc-scene">
+      <img class="cloud c1" src="img/cloud.webp" width="600" height="82" alt="">
+      <img class="cloud c2" src="img/cloud.webp" width="600" height="82" alt="">
+      <img class="cloud c3" src="img/cloud.webp" width="600" height="82" alt="">
+      <div class="sc-intro">
+        <h1 class="sc-logo"><img src="img/logo.webp" width="880" height="310" fetchpriority="high" alt="Sofa Cats: Snuggle Sort"></h1>
+        <p class="try">Play level 1 right here</p>
+        <p class="say" id="say" aria-live="polite">Tap the top sofa: its two black cats hop up.</p>
+        <button class="again" id="again" type="button" hidden>Play again</button>
+      </div>
+      <div class="board" id="board" role="group" aria-label="Level 1 of Sofa Cats: three sofas">
+        <button class="row" type="button" style="--row:0" aria-label="Top sofa"><img src="img/sofa.webp" width="876" height="284" alt=""></button>
+        <button class="row" type="button" style="--row:1" aria-label="Middle sofa"><img src="img/sofa.webp" width="876" height="284" alt=""></button>
+        <button class="row" type="button" style="--row:2" aria-label="Bottom sofa"><img src="img/sofa.webp" width="876" height="284" alt=""></button>
+        <i class="cat a" style="--row:0;--seat:0"><b></b></i><i class="cat a" style="--row:0;--seat:1"><b></b></i><i class="cat a" style="--row:0;--seat:2"><b></b></i><i class="cat a" style="--row:0;--seat:3"><b></b></i><i class="cat b" style="--row:0;--seat:4"><b></b></i><i class="cat b" style="--row:0;--seat:5"><b></b></i>
+        <i class="cat b" style="--row:1;--seat:0"><b></b></i><i class="cat b" style="--row:1;--seat:1"><b></b></i><i class="cat b" style="--row:1;--seat:2"><b></b></i><i class="cat b" style="--row:1;--seat:3"><b></b></i>
+        <i class="cat a" style="--row:2;--seat:0"><b></b></i><i class="cat a" style="--row:2;--seat:1"><b></b></i>
+      </div>
+    </div>
+    <div class="info">
+      <div>
+        <p class="tag">Sort sleepy cats onto soft floating sofas.</p>
+        <p class="t">Tap a group of matching cats, pick another sofa and watch them hop over. Six of a kind snuggle up and float home to their little house in the clouds. 1,000 calm levels with no timers, a new Daily Puzzle every day, and a journey across 20 dreamy places.</p>
+      </div>
+      <div class="get">
+        <a class="store" href="https://apps.apple.com/app/apple-store/id6847047640?pt=129860369&amp;ct=site&amp;mt=8"><img src="../assets/img/stores/app-store.svg" width="120" height="40" alt="Download Sofa Cats on the App Store"></a>
+        <ul class="plats" aria-label="Coming soon"><li>Coming to</li><li id="on-android">Google Play</li></ul>
+        <p class="note" id="note" role="status" hidden></p>
+        <p class="free">Free to play: ads appear only between levels, reward videos are optional, and a one-time purchase removes the ads between levels.</p>
+      </div>
+    </div>
+  </article>
+
+  <ul class="feats" aria-label="What you do in Sofa Cats">
+    <li class="feat"><img src="img/cat-queenie.webp" width="144" height="200" alt="" loading="lazy" decoding="async"><h2>Sort and snuggle</h2><p>Tap the cats at the end of a sofa, then a sofa where they fit: an empty one, or one that ends with their kind. Six of a kind cuddle up and float home.</p></li>
+    <li class="feat"><img src="img/cat-pebble.webp" width="207" height="200" alt="" loading="lazy" decoding="async"><h2>Never in a hurry</h2><p>No timers, no lives, no energy. Restart any level for free: every one of the 1,000 levels can be won without boosters.</p></li>
+    <li class="feat"><img src="img/cat-pip.webp" width="141" height="200" alt="" loading="lazy" decoding="async"><h2>A journey in comics</h2><p>Every ten levels the cats travel on, from Windy Rooftops to Disco City and Cocoa Peaks, and the first ten chapters end with a comic page about their trip.</p></li>
+    <li class="feat"><img src="img/cat-taffy.webp" width="146" height="200" alt="" loading="lazy" decoding="async"><h2>17 cats to collect</h2><p>Each kind wears its own accessory, so you can tell them apart without colour. Bring a souvenir home from every place to decorate their house.</p></li>
+  </ul>
+
+  <section class="sec" aria-labelledby="look">
+    <h2 id="look">A look inside</h2>
+    <p>Plays offline, and your progress follows you between iPhone and iPad through iCloud. In 11 languages.</p>
+    <ul class="shots">
+      <li><img src="img/shots/01_sort.webp" width="420" height="910" loading="lazy" decoding="async" alt="Relaxing cat sort puzzle: sort cats onto cozy sofas. Rows of pink sofas full of cats under the cats' house."></li>
+      <li><img src="img/shots/02_home.webp" width="420" height="910" loading="lazy" decoding="async" alt="Six of a kind: watch them snuggle up. A sofa of six black cats in caps."></li>
+      <li><img src="img/shots/03_album.webp" width="420" height="910" loading="lazy" decoding="async" alt="The cat album: collect 17 cozy cats."></li>
+      <li><img src="img/shots/04_journey.webp" width="420" height="910" loading="lazy" decoding="async" alt="The journey: travel through 20 dreamy places, shown as photos of Coconut Island, Homeward Lights, Disco City and Lantern River."></li>
+      <li><img src="img/shots/05_comics.webp" width="420" height="910" loading="lazy" decoding="async" alt="The story: follow their comic story."></li>
+      <li><img src="img/shots/06_calm.webp" width="420" height="910" loading="lazy" decoding="async" alt="1,000 levels, play offline: calm puzzles, no timers."></li>
+      <li><img src="img/shots/07_house.webp" width="420" height="910" loading="lazy" decoding="async" alt="Our house: decorate their cozy house."></li>
+      <li><img src="img/shots/08_daily.webp" width="420" height="910" loading="lazy" decoding="async" alt="Puzzle of the day: a new puzzle every day."></li>
+    </ul>
+    <a class="watch" href="https://youtube.com/shorts/QN-F5TP4BWQ" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>Watch the trailer on YouTube</a>
+  </section>
+
+  <section class="sec press" id="press" aria-labelledby="press-h">
+    <div>
+      <h2 id="press-h">Press kit</h2>
+      <p>Sofa Cats: Snuggle Sort is a calm sorting puzzle. Tap a group of matching cats, pick another sofa and watch them hop over; six of a kind snuggle up and float home. No timers, no lives: just 1,000 levels, a journey across 20 dreamy places and 17 cats to collect.</p>
+      <a class="kit" href="sofa-cats-press-kit.zip" download><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 19.5h14"/></svg>Download the press kit</a>
+      <p class="kit-in">One zip, 19 MB: the logo, the app icon, key art, eight iPhone and eight iPad screenshots, the trailer and a fact sheet. Free to use in coverage of the game.</p>
+    </div>
+    <dl class="facts">
+      <dt>Developer</dt><dd>QuantumGlitch Studio</dd>
+      <dt>Released</dt><dd>December 15, 2026, on the App Store</dd>
+      <dt>Platforms</dt><dd>iPhone and iPad (iOS 17 or later). Android: in testing on Google Play</dd>
+      <dt>Price</dt><dd>Free to play, with optional in-app purchases</dd>
+      <dt>Languages</dt><dd>English, French, German, Spanish, Portuguese (Brazil), Italian, Polish, Turkish, Ukrainian, Japanese, Simplified Chinese</dd>
+      <dt>Made with</dt><dd>The Godot Engine. The art, music and sound effects were made with the help of generative AI tools.</dd>
+      <dt>Contact</dt><dd><a href="mailto:support@quantumglitch.eu">support@quantumglitch.eu</a></dd>
+    </dl>
+  </section>
+
+  <section class="sec" aria-labelledby="follow">
+    <h2 id="follow">Follow the cats</h2>
+    <p>Short videos of the cats, and the news first when Sofa Cats comes to Google Play.</p>
+    <ul class="soc">
+      <li><a href="https://www.youtube.com/@QuantumGlitchStudio" rel="noopener">YouTube</a></li>
+      <li><a href="https://www.tiktok.com/@quantumglitch_studio" rel="noopener">TikTok</a></li>
+      <li><a href="https://www.instagram.com/quantumglitchstudio/" rel="noopener">Instagram</a></li>
+      <li><a href="https://x.com/QuantumGlitchSt" rel="noopener">X</a></li>
+      <li><a href="https://bsky.app/profile/quantumglitch.eu" rel="noopener">Bluesky</a></li>
+      <li><a href="https://discord.gg/QPVEnNxFpX" rel="noopener">Discord</a></li>
+    </ul>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p class="foot-row"><span>© 2026 QuantumGlitch Studio</span><a href="/">The studio</a><a href="privacy/">Privacy policy</a><a href="#press">Press kit</a></p>
+    <p class="foot-legal">Apple, the Apple logo, iPhone and iPad are trademarks of Apple Inc., registered in the U.S. and other countries and regions. App Store is a service mark of Apple Inc. Google Play and Android are trademarks of Google LLC.</p>
+  </div>
+</footer>
+
+<script>
+/* a visitor on Android is told the game is not on Google Play yet, next to the badge */
+(function () {
+  var ua = navigator.userAgent || "";
+  var ios = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  if (ios || !/Android/i.test(ua)) return;
+  var pill = document.getElementById("on-android"), note = document.getElementById("note");
+  pill.classList.add("you");
+  note.textContent = "On Android? Sofa Cats is coming to Google Play. Follow the cats below to hear the day it's out.";
+  note.hidden = false;
+})();
+</script>
+<script src="demo.js?v=d44d838a" defer></script>
+</body>
+</html>

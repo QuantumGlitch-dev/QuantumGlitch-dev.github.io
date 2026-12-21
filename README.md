@@ -2,9 +2,10 @@
 
 Source of the studio site, https://quantumglitch.eu/ (GitHub Pages, served as is from `main`; the old address https://quantumglitch-dev.github.io/ redirects there).
 
-- `/` — home page: the studio and what it makes (Herding Cats, RandomizeIt, Grains of Salt, PenStranding)
+- `/` — home page: the studio and what it makes (Sofa Cats, Herding Cats, RandomizeIt, Grains of Salt, PenStranding)
 - `/herding-cats/` — the game's own page. Every picture the game shares prints this address (`quantumglitch.eu/herding-cats`), so the page sends a phone straight to its store
 - `/herding-cats/privacy/` — privacy policy of Herding Cats (the Google Play listing links to it, the path must not change)
+- `/sofa-cats/` — the page of Sofa Cats: Snuggle Sort, with level 1 to play and the press kit (`#press`). It does not send a phone to a store: press and players read it first
 - `/sofa-cats/privacy/` — privacy policy of Sofa Cats: Snuggle Sort (the game's Settings and both store listings link to it, the path must not change)
 - `/app-ads.txt` — Google AdMob sellers file (must stay in the root)
 - `/herding-cats/c/<card>/`, `/herding-cats/gift/<series>/` — card pages: a card a friend shares from the game, its code and the way into the stores (see «Card pages» below)
@@ -19,7 +20,10 @@ The site is plain HTML, CSS and JavaScript with no build step and no third-party
 - `herding-cats/index.html` — the game page, with its styles inline. The script at the top of `<head>` sends a visitor to a store: an iPhone or iPad to the App Store, an Android phone to Google Play and a Windows or Linux computer to Steam. A store whose address in `STORE` is empty keeps the visitor on the page; put the address in the day the game opens there, and in the same commit swap that store's "Coming to" pill for its badge (the note under the badges goes away with the pill). The page stays for `#stay` or `?stay` (to look at it on a phone), for visitors who come from this site and for link previews and search engines.
 - `herding-cats/laser.js` — the laser demo at the top of the game page: a copy of the home page's (`home.js`, "Herding Cats: you are the laser") with the same room, sprite sheets and logo from `assets/home/img/`. Change both together; `index.html` asks for it with `?v=` like the home page's files.
 - `herding-cats/img/` — the link preview (1200 × 630: the game's key art W03, Pickle and the mug, with the logo, like the Google Play feature graphic) and one frame of each cat from the home page's sprite sheets for the four points under the badges.
-- `404.html` sends any hand-typed spelling of the game's address (`/Herding-Cats`, `/herdingcats`, …) to `/herding-cats/`.
+- `sofa-cats/index.html` — the Sofa Cats page, with its styles inline. Its top is level 1 of the game (`c01_01`: sofas `aaaabb`, `bbbb`, `aa`) laid out as the game lays a sofa out (`sofa_view.gd`, a seat is `--p` wide); `sofa-cats/demo.js` plays it by the game's rules (`docs/levels/data-format.md` in the game repository) and is asked for with `?v=` like the home page's files.
+- `sofa-cats/img/` — made from the game's art (`game/assets/art/`): `sofa.webp` (the sofa of chapter 1 in its dusty rose, with its cloud), `cat-biscuit.webp` and `cat-pepper.webp` (strips of 8 frames, 300 px: sit, blink, lifted, leap, land, curl, happy, yawn), one pose of four other cats for the points, `cloud.webp`, `logo.webp`, the link preview (1200 × 630, from the key art), the icons and the eight English iPhone screenshots (`shots/`). The home page's Sofa Cats card uses the same logo, sofa and cats.
+- `sofa-cats/sofa-cats-press-kit.zip` — the press kit: logo, icon, key art, the "Out now" card, 8 iPhone and 8 iPad screenshots, the trailer and `factsheet.md`. Change the zip and the page's press block together.
+- `404.html` sends any hand-typed spelling of a game's address (`/Herding-Cats`, `/herdingcats`, `/Sofa-Cats`, `/sofacats`, …) to its page.
 - `assets/img/stores/` — the badges of the App Store and Google Play on the RandomizeIt card, as Apple and Google give them (Apple's black badge from App Store Marketing Tools, Google's PNG from its page of badges): never redraw, recolor or crop them. Google's file has a transparent margin, so it is shown 60px high for a 40px badge, as high as Apple's. Their credit line is at the bottom of the page.
 
 If a "pages build and deployment" run stays queued and never starts (seen 13–14 Dec 2026: the Sofa Cats privacy page stayed 404 for 15 hours), Cancel and Re-run do not help: GitHub refuses to cancel a re-run that has not queued. The next commit to `main` starts a fresh run.
